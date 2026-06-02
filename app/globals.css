@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy-deep: #04091a;
+    --navy: #0a1628;
+    --navy-mid: #0f2240;
+    --blue: #1a3a6e;
+    --gold: #C9A227;
+    --gold-light: #e0c04e;
+    --cream: #f5f0e6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--navy-deep);
+    color: #fff;
+  }
+}
+
+/* ═══ Custom Static Hero: Denver Crown Pipes ═══ */
+.hero-blueprint {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+
+.hero-blueprint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, transparent 48%, rgba(201, 162, 39, 0.06) 49%, rgba(201, 162, 39, 0.06) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(201, 162, 39, 0.06) 49%, rgba(201, 162, 39, 0.06) 51%, transparent 52%),
+    radial-gradient(circle 3px at center, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0.12) 50%, transparent 50%);
+  background-size: 80px 80px, 80px 80px, 80px 80px;
+  pointer-events: none;
+}
+
+.hero-blueprint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(26, 58, 110, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 30%, rgba(201, 162, 39, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, transparent 0%, rgba(4, 9, 26, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* ═══ Giant 711 watermark ═══ */
+.watermark-711 {
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-oswald), Impact, sans-serif;
+  font-size: clamp(20rem, 35vw, 40rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(201, 162, 39, 0.08);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ═══ Gold slash divider ═══ */
+.slash-divider {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(
+    165deg,
+    var(--navy-deep) 48%,
+    var(--gold) 48%,
+    var(--gold) 49.5%,
+    var(--cream) 49.5%
+  );
+}
+
+.slash-divider-reverse {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(
+    165deg,
+    var(--cream) 50.5%,
+    var(--gold) 50.5%,
+    var(--gold) 52%,
+    var(--navy-deep) 52%
+  );
+}
+
+.slash-divider-gold-navy {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(
+    165deg,
+    var(--gold) 48.5%,
+    var(--navy-deep) 48.5%,
+    var(--navy-deep) 50%,
+    var(--navy-deep) 50%
+  );
+}
+
+/* ═══ Grain texture ═══ */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ═══ Pipe connector lines (services section) ═══ */
+.pipe-grid {
+  position: relative;
+}
+
+.pipe-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--gold) 0px,
+    var(--gold) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  opacity: 0.15;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pipe-grid::before {
+    display: block;
+  }
+}
+
+/* ═══ Service card ═══ */
+.service-card {
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--gold);
+  border-radius: 0 2px 2px 0;
+  transition: height 0.3s ease;
+}
+
+.service-card:hover::before {
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateX(4px);
+  box-shadow: -4px 0 24px rgba(201, 162, 39, 0.15);
+}
+
+/* ═══ Stats counter ═══ */
+.stat-block {
+  position: relative;
+}
+
+.stat-block::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: var(--navy-deep);
+  border-radius: 2px;
+}
+
+/* ═══ Gold shimmer text ═══ */
+.shimmer-text {
+  background: linear-gradient(
+    120deg,
+    var(--gold) 0%,
+    var(--gold-light) 25%,
+    var(--gold) 50%,
+    var(--gold-light) 75%,
+    var(--gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══ Stagger delays ═══ */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
+.delay-5 { animation-delay: 0.65s; }
+.delay-6 { animation-delay: 0.8s; }
+
+/* ═══ Trust badge hover ═══ */
+.trust-badge {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.trust-badge:hover {
+  background: rgba(201, 162, 39, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ═══ Crown SVG accent ═══ */
+.crown-accent {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.04;
+  pointer-events: none;
+}
